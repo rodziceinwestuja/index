@@ -64,32 +64,33 @@ const PLACEHOLDER_LIST: Broker[] = [
 
 /**
  * KONFIGURACJA OBLIGACJI
- * Aktualna oferta: maj 2026, Ministerstwo Finansów.
+ * Stawki sprawdzone 28.12.2026 na obligacjeskarbowe.pl; obowiązują w grudniu 2026 i styczniu 2027.
+ * Linki prowadzą do stałych stron produktów (bez numeru serii), które zawsze pokazują bieżącą emisję.
  */
 export const BOND_DATA = {
   // Rodzinne 6-letnie
   ROS: {
     firstYear: 5.00,
     margin: 2.00,
-    link: 'https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-6-letnie-ros/ros0532/',
+    link: 'https://www.obligacjeskarbowe.pl/oferta/obligacje-6-letnie-ros',
   },
   // Rodzinne 12-letnie
   ROD: {
     firstYear: 5.60,
     margin: 2.50, // Wartość domyślna dla symulatora rodzinnego
-    link: 'https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-12-letnie-rod/rod0538/',
+    link: 'https://www.obligacjeskarbowe.pl/oferta/obligacje-12-letnie-rod',
   },
   // Skarbowe 4-letnie (COI)
   COI: {
     firstYear: 4.75,
     margin: 1.50,
-    link: 'https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-4-letnie-coi/coi0530/',
+    link: 'https://www.obligacjeskarbowe.pl/oferta/obligacje-4-letnie-coi',
   },
   // Skarbowe 10-letnie (EDO)
   EDO: {
     firstYear: 5.35,
     margin: 2.00, // Wartość domyślna dla symulatora standardowego
-    link: 'https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-10-letnie-edo/edo0536/',
+    link: 'https://www.obligacjeskarbowe.pl/oferta/obligacje-10-letnie-edo',
   },
 };
 
