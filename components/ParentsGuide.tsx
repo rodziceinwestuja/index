@@ -4,6 +4,8 @@ import ProvidersModal, { ProviderType } from './ProvidersModal';
 import StepBadge from './StepBadge';
 import {
     LIMITS,
+    LIMITS_YEAR,
+    formatLimit,
     PROVIDER_SELECTION_DETAILS,
     PROVIDER_SELECTION_NOTE,
     SHOW_PROVIDER_LISTS,
@@ -113,10 +115,9 @@ const ParentsGuide: React.FC<ParentsGuideProps> = ({ onBack }) => {
         }
     };
 
-    const formatCurrency = (val: number) => new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0 }).format(val);
-
     // Determine current limit based on user selection
     const currentIkzeLimit = isSelfEmployed ? LIMITS.IKZE_SELF_EMPLOYED : LIMITS.IKZE;
+    const ikeToIkzeRatio = (LIMITS.IKE / currentIkzeLimit).toLocaleString('pl-PL', { maximumFractionDigits: 1 });
 
     // Strategy Data Definition - COLORS CHANGED TO PURPLE FOR STOCKS
     const strategies = {
@@ -141,7 +142,7 @@ const ParentsGuide: React.FC<ParentsGuideProps> = ({ onBack }) => {
             desc: "Chcesz maksymalizować zyski bez podatku Belki (IKE Akcje). IKZE traktujesz jako bezpieczną poduszkę finansową.",
             ike: { type: 'Akcje / ETF', color: 'purple', limit: LIMITS.IKE }, // Purple for Stocks
             ikze: { type: 'Obligacje', color: 'blue', limit: currentIkzeLimit },
-            pros: "Duży potencjał zysku (limit IKE jest 3x wyższy). Bezpiecznik w postaci IKZE.",
+            pros: `Duży potencjał zysku (limit IKE to ${ikeToIkzeRatio}x limitu IKZE). Bezpiecznik w postaci IKZE.`,
             cons: "Większa zmienność portfela."
         },
         4: {
@@ -284,8 +285,8 @@ const ParentsGuide: React.FC<ParentsGuideProps> = ({ onBack }) => {
                                 <h2 className="text-3xl font-display font-bold text-purple-900 mb-2">IKE</h2>
                                 <p className="text-purple-600 font-bold text-xs uppercase tracking-wider">Indywidualne Konto Emerytalne</p>
                                 <div className="mt-4 inline-block bg-white px-4 py-2 rounded-xl shadow-sm border border-purple-100">
-                                    <span className="text-xs text-gray-500 uppercase font-bold block mb-1">Limit 2026</span>
-                                    <span className="text-2xl font-bold text-purple-600">{formatCurrency(LIMITS.IKE)}</span>
+                                    <span className="text-xs text-gray-500 uppercase font-bold block mb-1">Limit {LIMITS_YEAR}</span>
+                                    <span className="text-2xl font-bold text-purple-600">{formatLimit(LIMITS.IKE)}</span>
                                 </div>
                             </div>
                             
@@ -313,8 +314,8 @@ const ParentsGuide: React.FC<ParentsGuideProps> = ({ onBack }) => {
                                 <h2 className="text-3xl font-display font-bold text-amber-800 mb-2">IKZE</h2>
                                 <p className="text-amber-600 font-bold text-xs uppercase tracking-wider">Konto Zabezpieczenia Emerytalnego</p>
                                 <div className="mt-4 inline-block bg-white px-4 py-2 rounded-xl shadow-sm border border-amber-100">
-                                    <span className="text-xs text-gray-500 uppercase font-bold block mb-1">Limit 2026 {isSelfEmployed && "(Samozatrudnieni)"}</span>
-                                    <span className="text-2xl font-bold text-amber-600">{formatCurrency(currentIkzeLimit)}</span>
+                                    <span className="text-xs text-gray-500 uppercase font-bold block mb-1">Limit {LIMITS_YEAR} {isSelfEmployed && "(Samozatrudnieni)"}</span>
+                                    <span className="text-2xl font-bold text-amber-600">{formatLimit(currentIkzeLimit)}</span>
                                 </div>
                             </div>
 
@@ -374,7 +375,7 @@ const ParentsGuide: React.FC<ParentsGuideProps> = ({ onBack }) => {
                         <div className="mt-6 bg-purple-50 inline-block px-6 py-4 rounded-xl border border-purple-100 text-left max-w-2xl">
                              <p className="text-sm text-purple-800 font-semibold mb-2">
                                 <i className="fas fa-info-circle mr-1"></i> 
-                                Nie musisz wykorzystywać całego limitu (ok. {formatCurrency(totalLimit)} łącznie), ale im więcej wpłacisz, tym większe korzyści podatkowe.
+                                Nie musisz wykorzystywać całego limitu ({formatLimit(totalLimit)} łącznie), ale im więcej wpłacisz, tym większe korzyści podatkowe.
                             </p>
                             <p className="text-xs text-purple-600 leading-relaxed">
                                 <strong>Pamiętaj:</strong> Limity są ustalane co roku i zależą od prognoz wynagrodzeń. Warto dokonywać wpłat regularnie, nie tylko pod koniec roku, aby spokojniej budować kapitał emerytalny.
@@ -461,7 +462,7 @@ const ParentsGuide: React.FC<ParentsGuideProps> = ({ onBack }) => {
                                 {/* VISUALIZATION - SINGLE BAR */}
                                 <div className="md:w-1/2 flex flex-col justify-center">
                                     <div className="mb-2 flex justify-between text-xs font-bold uppercase tracking-wide text-gray-400">
-                                        <span>Alokacja kapitału (Łącznie: {formatCurrency(totalLimit)})</span>
+                                        <span>Alokacja kapitału (Łącznie: {formatLimit(totalLimit)})</span>
                                     </div>
                                     
                                     <div className="w-full h-72 md:h-80 bg-gray-50 rounded-2xl overflow-hidden flex flex-col shadow-inner border border-gray-200">
@@ -476,7 +477,7 @@ const ParentsGuide: React.FC<ParentsGuideProps> = ({ onBack }) => {
                                                 <span className="text-xs font-bold opacity-60">{Math.round(ikePercent)}%</span>
                                             </div>
                                             <span className="font-bold text-base md:text-lg leading-tight mt-1">{currentStrategy.ike.type}</span>
-                                            <span className="text-xs opacity-70 mt-0.5">{formatCurrency(LIMITS.IKE)}</span>
+                                            <span className="text-xs opacity-70 mt-0.5">{formatLimit(LIMITS.IKE)}</span>
                                         </div>
 
                                         {/* IKZE SEGMENT */}
@@ -490,7 +491,7 @@ const ParentsGuide: React.FC<ParentsGuideProps> = ({ onBack }) => {
                                                 <span className="text-xs font-bold opacity-60">{Math.round(ikzePercent)}%</span>
                                             </div>
                                             <span className="font-bold text-base md:text-lg leading-tight mt-1">{currentStrategy.ikze.type}</span>
-                                            <span className="text-xs opacity-70 mt-0.5">{formatCurrency(currentIkzeLimit)}</span>
+                                            <span className="text-xs opacity-70 mt-0.5">{formatLimit(currentIkzeLimit)}</span>
                                         </div>
                                     </div>
                                     

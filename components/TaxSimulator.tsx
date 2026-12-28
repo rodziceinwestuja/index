@@ -1,6 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell } from 'recharts';
-import { LIMITS } from '../constants';
+import { LIMITS, formatLimit } from '../constants';
+
+const CONTRIBUTION_STEP = 100;
 
 interface TaxSimulatorProps {
     customIkzeLimit?: number;
@@ -20,7 +22,9 @@ const TaxSimulator: React.FC<TaxSimulatorProps> = ({ customIkzeLimit }) => {
 
   const currentLimit = mode === 'IKE' ? LIMITS.IKE : actualIkzeLimit;
   const annualContribution = mode === 'IKE' ? ikeContribution : ikzeContribution;
-  const setAnnualContribution = (value: number) => {
+  const setAnnualContribution = (sliderValue: number) => {
+    // Limity nie są wielokrotnością kroku suwaka, więc ostatnia pozycja oznacza pełny limit.
+    const value = sliderValue + CONTRIBUTION_STEP > currentLimit ? currentLimit : sliderValue;
     if (mode === 'IKE') setIkeContribution(value);
     else setIkzeContribution(value);
   };
@@ -143,20 +147,20 @@ const TaxSimulator: React.FC<TaxSimulatorProps> = ({ customIkzeLimit }) => {
             <div>
               <label htmlFor={contributionInputId} className="block text-sm font-bold text-gray-600 mb-2 flex justify-between items-end">
                 <span>Roczna wpłata:</span>
-                <span className={`${accentText} text-xl font-display`}>{formatPLN(annualContribution)}</span>
+                <span className={`${accentText} text-xl font-display`}>{formatLimit(annualContribution)}</span>
               </label>
               <input 
                 id={contributionInputId}
                 aria-label="Roczna wpłata"
                 title="Roczna wpłata"
-                type="range" min="1000" max={currentLimit} step="100"
+                type="range" min="1000" max={currentLimit} step={CONTRIBUTION_STEP}
                 value={annualContribution} 
                 onChange={(e) => setAnnualContribution(parseInt(e.target.value))}
                 className={`w-full ${mode === 'IKE' ? 'accent-purple-600' : 'accent-amber-500'} ${sliderClass}`}
               />
               <div className="flex justify-between text-xs text-gray-400 mt-2 font-semibold uppercase tracking-wider">
                   <span>1 000 zł</span>
-                  <span>Limit: {formatPLN(currentLimit)}</span>
+                  <span>Limit: {formatLimit(currentLimit)}</span>
               </div>
             </div>
 

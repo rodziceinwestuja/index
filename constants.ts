@@ -12,10 +12,29 @@ export const FAMILY_BOND_SELECTION_NOTE =
 export const STANDARD_BOND_SELECTION_NOTE =
   'Wybór między COI i EDO zależy głównie od horyzontu oraz tego, czy potrzebujesz odsetek po drodze. COI wypłacają odsetki co roku, więc dają większą bieżącą płynność. Jeśli nie spieszy Ci się z wypłatą, 10-letnie EDO pozwalają odsetkom pracować dalej, a procent składany ma więcej czasu, żeby zrobić różnicę.';
 
+/**
+ * Limity wpłat IKE / IKZE. Przy zmianie roku zaktualizuj rok i wszystkie kwoty.
+ * Źródło: obwieszczenia MRPiPS, M.P. 2026 poz. 1081 (IKE) i poz. 1062 (IKZE).
+ */
+export const LIMITS_YEAR = 2027;
 export const LIMITS = {
-  IKE: 28260, // Limit na 2026
-  IKZE: 11304, // Limit na 2026
-  IKZE_SELF_EMPLOYED: 16956, // Limit dla samozatrudnionych 2026
+  IKE: 30099,
+  IKZE: 12039.6,
+  IKZE_SELF_EMPLOYED: 18059.4,
+};
+
+/**
+ * Formatuje limit bez zaokrąglania: grosze są widoczne, gdy kwota je ma.
+ * Zaokrąglenie w górę pokazałoby kwotę wyższą niż ustawowy limit.
+ */
+export const formatLimit = (val: number): string => {
+  const digits = Number.isInteger(val) ? 0 : 2;
+  return new Intl.NumberFormat('pl-PL', {
+    style: 'currency',
+    currency: 'PLN',
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(val);
 };
 
 /**

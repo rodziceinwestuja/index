@@ -34,6 +34,7 @@ const App: React.FC = () => {
 
   const BLOG_URL = 'https://rodziceinwestuja.substack.com/';
   const X_URL = 'https://x.com/RodziceInwest';
+  const TIKTOK_URL = 'https://www.tiktok.com/@rodziceinwestuja';
   const homeProgressClass = `home-progress-${activeStepIndex}` as const;
 
   const homeSteps = [
@@ -531,6 +532,7 @@ const App: React.FC = () => {
               <a href={X_URL} target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 hover:text-white transition" aria-label="X (Twitter)">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
               </a>
+              <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 hover:text-white transition" aria-label="TikTok"><i aria-hidden="true" className="fab fa-tiktok"></i></a>
             </div>
           </div>
           <div className="text-center text-xs text-gray-600 max-w-2xl mx-auto border-t border-gray-800 pt-8 leading-relaxed">
